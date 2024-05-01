@@ -1,0 +1,7 @@
+.DS_Store
+bin
+darwin
+dist
+node_modules
+test
+wailsjs
