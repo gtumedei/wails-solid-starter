@@ -1,9 +1,69 @@
-html[data-theme="pro-dark"] {
+/* Park UI color palette */
+
+:root {
+  --colors-my-base-1: #fcfcfc;
+  --colors-my-base-2: #f9f9f9;
+  --colors-my-base-3: #f0f0f0;
+  --colors-my-base-4: #e8e8e8;
+  --colors-my-base-5: #e0e0e0;
+  --colors-my-base-6: #d9d9d9;
+  --colors-my-base-7: #cecece;
+  --colors-my-base-8: #bbbbbb;
+  --colors-my-base-9: #8d8d8d;
+  --colors-my-base-10: #838383;
+  --colors-my-base-11: #646464;
+  --colors-my-base-12: #202020;
+
+  --colors-my-accent-1: #fbfdff;
+  --colors-my-accent-2: #f4faff;
+  --colors-my-accent-3: #e6f4fe;
+  --colors-my-accent-4: #d5efff;
+  --colors-my-accent-5: #c2e5ff;
+  --colors-my-accent-6: #acd8fc;
+  --colors-my-accent-7: #8ec8f6;
+  --colors-my-accent-8: #5eb1ef;
+  --colors-my-accent-9: #0290ff;
+  --colors-my-accent-10: #0588f0;
+  --colors-my-accent-11: #0d74ce;
+  --colors-my-accent-12: #113264;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --colors-my-base-1: #111111;
+    --colors-my-base-2: #191919;
+    --colors-my-base-3: #222222;
+    --colors-my-base-4: #2a2a2a;
+    --colors-my-base-5: #313131;
+    --colors-my-base-6: #3a3a3a;
+    --colors-my-base-7: #484848;
+    --colors-my-base-8: #606060;
+    --colors-my-base-9: #6e6e6e;
+    --colors-my-base-10: #7b7b7b;
+    --colors-my-base-11: #b4b4b4;
+    --colors-my-base-12: #eeeeee;
+
+    --colors-my-accent-1: #0c1520;
+    --colors-my-accent-2: #111927;
+    --colors-my-accent-3: #0e2847;
+    --colors-my-accent-4: #023362;
+    --colors-my-accent-5: #024074;
+    --colors-my-accent-6: #104d87;
+    --colors-my-accent-7: #205c9e;
+    --colors-my-accent-8: #2970bd;
+    --colors-my-accent-9: #0290ff;
+    --colors-my-accent-10: #3b9eff;
+    --colors-my-accent-11: #70b8ff;
+    --colors-my-accent-12: #c2e6ff;
+  }
+}
+
+html[data-theme="dark"] {
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="pro-light"]) {
+  html:not([data-theme="light"]) {
     color-scheme: dark;
   }
 }

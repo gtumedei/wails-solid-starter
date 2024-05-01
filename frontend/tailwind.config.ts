@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss"
 import plugin from "tailwindcss/plugin"
+import { parkwindPlugin } from "@park-ui/tailwind-plugin"
 
 const toSingleLine = (string: string) => string.replaceAll("\n", " ").replace(/\s+/g, " ").trim()
 
@@ -12,7 +13,13 @@ export default {
   theme: {
     extend: {},
   },
+  parkUI: {
+    accentColor: "my-accent",
+    grayColor: "my-base",
+    borderRadius: "md",
+  },
   plugins: [
+    parkwindPlugin,
     plugin(({ addUtilities }) => {
       addUtilities({
         // Absolute positioning

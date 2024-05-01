@@ -17,3 +17,8 @@ Cross-platform desktop app powered by Wails with Go on the backend and TypeScrip
 - Clone the repo
 - Run `wails dev` or `npm run dev` for development with live reload
 - Run `wails build` to build for production
+
+# TODO
+
+- Remove the need to hardcode the color palettes (wait for proper dark mode support by Park UI)
+- Showcase some components
