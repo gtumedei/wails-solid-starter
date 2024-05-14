@@ -5,14 +5,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview",
-    "parkui:add": "npx @park-ui/cli add"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@ark-ui/solid": "^2.2.0",
-    "@park-ui/tailwind-plugin": "^0.20.1",
-    "solid-js": "^1.8.17",
-    "tailwind-variants": "^0.2.1"
+    "solid-js": "^1.8.17"
   },
   "devDependencies": {
     "@iconify-json/tabler": "^1.1.110",

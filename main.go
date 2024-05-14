@@ -46,7 +46,7 @@ func main() {
 			if !cmd.HasActiveCommands() {
 				return false
 			}
-			res, _ := dialog.Question("Some items are downloading. Are you sure you want to quit the app?")
+			res, _ := dialog.Question("Some commands are running. Are you sure you want to quit the app?")
 			return res == "No"
 		},
 	})
