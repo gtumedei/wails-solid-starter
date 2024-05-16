@@ -1,4 +1,4 @@
-package backend
+package internal
 
 import (
 	"context"
@@ -6,14 +6,13 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
-const title = "wails-solid-starter"
-
 type Dialog struct {
-	ctx context.Context
+	appName string
+	ctx     context.Context
 }
 
-func NewDialog() *Dialog {
-	return &Dialog{}
+func NewDialog(appName string) *Dialog {
+	return &Dialog{appName, context.TODO()}
 }
 
 func (d *Dialog) Startup(ctx context.Context) {
@@ -23,7 +22,7 @@ func (d *Dialog) Startup(ctx context.Context) {
 func (d *Dialog) Info(message string) error {
 	_, err := runtime.MessageDialog(d.ctx, runtime.MessageDialogOptions{
 		Type:    runtime.InfoDialog,
-		Title:   title,
+		Title:   d.appName,
 		Message: message,
 	})
 	return err
@@ -32,7 +31,7 @@ func (d *Dialog) Info(message string) error {
 func (d *Dialog) Warning(message string) error {
 	_, err := runtime.MessageDialog(d.ctx, runtime.MessageDialogOptions{
 		Type:    runtime.WarningDialog,
-		Title:   title,
+		Title:   d.appName,
 		Message: message,
 	})
 	return err
@@ -41,7 +40,7 @@ func (d *Dialog) Warning(message string) error {
 func (d *Dialog) Error(message string) error {
 	_, err := runtime.MessageDialog(d.ctx, runtime.MessageDialogOptions{
 		Type:    runtime.ErrorDialog,
-		Title:   title,
+		Title:   d.appName,
 		Message: message,
 	})
 	return err
@@ -50,7 +49,7 @@ func (d *Dialog) Error(message string) error {
 func (d *Dialog) Question(message string) (string, error) {
 	return runtime.MessageDialog(d.ctx, runtime.MessageDialogOptions{
 		Type:          runtime.QuestionDialog,
-		Title:         title,
+		Title:         d.appName,
 		Message:       message,
 		Buttons:       []string{"Yes", "No"},
 		DefaultButton: "Yes",
@@ -60,6 +59,6 @@ func (d *Dialog) Question(message string) (string, error) {
 
 func (d *Dialog) OpenDirectory() (string, error) {
 	return runtime.OpenDirectoryDialog(d.ctx, runtime.OpenDialogOptions{
-		Title: title,
+		Title: d.appName,
 	})
 }

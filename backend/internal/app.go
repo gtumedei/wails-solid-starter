@@ -1,4 +1,4 @@
-package backend
+package internal
 
 import (
 	"context"
@@ -18,7 +18,7 @@ type App struct {
 
 var app App
 
-func LoadApp() (*App, error) {
+func LoadApp(appName string) (*App, error) {
 	// Store relevant data
 	home, err := os.UserHomeDir()
 	if err != nil {
@@ -27,7 +27,7 @@ func LoadApp() (*App, error) {
 	app.userHomeDir = home
 	app.userDownloadsDir = home + "/Downloads"
 	configDir, _ := os.UserConfigDir()
-	app.userConfigDir = configDir + "/wails-solid-starter"
+	app.userConfigDir = configDir + "/" + appName
 	app.os = runtime.GOOS
 
 	// Create config directory

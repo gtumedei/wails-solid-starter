@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js"
 import { render } from "solid-js/web"
-import wails from "~/wailsjs"
+import { command } from "~/wailsjs"
 import TablerFlame from "~icons/tabler/flame"
 import TablerHandFinger from "~icons/tabler/hand-finger"
 
@@ -11,7 +11,7 @@ const App = () => {
   const [workdir, setWorkdir] = createSignal("")
 
   const getPwd = async () => {
-    const res = await wails.command.Run("pwd")
+    const res = await command.Run("pwd")
     setWorkdir(res)
   }
 

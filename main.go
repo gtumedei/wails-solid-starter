@@ -15,11 +15,13 @@ import (
 var assets embed.FS
 
 func main() {
-	app, cmd, dialog, fs := backend.Bootstrap()
+	appName := "wails-solid-starter"
+
+	app, cmd, dialog, fs := backend.Bootstrap(appName)
 
 	// Create application with options
 	err := wails.Run(&options.App{
-		Title:  "wails-solid-starter",
+		Title:  appName,
 		Width:  800,
 		Height: 600,
 		AssetServer: &assetserver.Options{

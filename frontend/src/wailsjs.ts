@@ -1,11 +1,10 @@
-import * as app from "../wailsjs/go/backend/App"
-import * as command from "../wailsjs/go/backend/Command"
-import * as dialog from "../wailsjs/go/backend/Dialog"
-import * as fileStore from "../wailsjs/go/backend/FileStore"
-import * as runtime from "../wailsjs/runtime/runtime"
-
-const wails = { app, command, dialog, fileStore, runtime }
-export default wails
+// Export new models from here
+export * as app from "../wailsjs/go/internal/App"
+export * as command from "../wailsjs/go/internal/Command"
+export * as dialog from "../wailsjs/go/internal/Dialog"
+export * as fileStore from "../wailsjs/go/internal/FileStore"
+export * as runtime from "../wailsjs/runtime/runtime"
 
 // Uncomment if there are any models to import from the backend
+// Models only get exported if they can be serialized to JSON
 // export { backend as models } from "../wailsjs/go/models"

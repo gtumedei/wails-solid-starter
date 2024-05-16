@@ -1,28 +1,30 @@
-package backend
+package internal
 
 import (
 	"errors"
 	"os"
 )
 
-type FileStore struct{}
-
-func NewFileStore() *FileStore {
-	return &FileStore{}
+type FileStore struct {
+	appName string
 }
 
-func getFsPath(name string) (path string, err error) {
+func NewFileStore(appName string) *FileStore {
+	return &FileStore{appName}
+}
+
+func (fs *FileStore) getFsPath(name string) (path string, err error) {
 	configDir, err := os.UserConfigDir()
 	if err != nil {
 		return path, err
 	}
-	appConfigDir := configDir + "/wails-solid-starter/"
+	appConfigDir := configDir + "/" + fs.appName + "/"
 	path = appConfigDir + name + ".json"
 	return path, err
 }
 
 func (fs *FileStore) Create(name string, defaultContent string) error {
-	fsPath, err := getFsPath(name)
+	fsPath, err := fs.getFsPath(name)
 	if err != nil {
 		return err
 	}
@@ -30,7 +32,7 @@ func (fs *FileStore) Create(name string, defaultContent string) error {
 	_, err = os.Stat(fsPath)
 	if errors.Is(err, os.ErrNotExist) {
 		configDir, _ := os.UserConfigDir()
-		os.MkdirAll(configDir+"/wails-solid-starter/", 0755)
+		os.MkdirAll(configDir+"/"+fs.appName+"/", 0755)
 		err = os.WriteFile(fsPath, []byte(defaultContent), 0644)
 	}
 
@@ -38,7 +40,7 @@ func (fs *FileStore) Create(name string, defaultContent string) error {
 }
 
 func (fs *FileStore) Read(name string) (string, error) {
-	fsPath, err := getFsPath(name)
+	fsPath, err := fs.getFsPath(name)
 	if err != nil {
 		return "", err
 	}
@@ -50,7 +52,7 @@ func (fs *FileStore) Read(name string) (string, error) {
 }
 
 func (fs *FileStore) Write(name string, value string) error {
-	fsPath, err := getFsPath(name)
+	fsPath, err := fs.getFsPath(name)
 	if err != nil {
 		return err
 	}
