@@ -16,11 +16,13 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
+    "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "~/*": ["src/*"]
+      "~/*": ["src/*"],
+      "~wailsjs/*": ["wailsjs/*"]
     }
   },
-  "include": ["src", "styled-system"]
+  "include": ["src"]
 }

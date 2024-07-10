@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js"
 import { render } from "solid-js/web"
-import { command } from "~/wailsjs"
 import TablerFlame from "~icons/tabler/flame"
 import TablerHandFinger from "~icons/tabler/hand-finger"
+import * as command from "~wailsjs/go/bindings/Command"
 
 import "~/assets/styles/main.css"
 import "~/assets/styles/tailwind.css"

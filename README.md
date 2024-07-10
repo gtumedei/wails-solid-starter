@@ -17,3 +17,7 @@ Cross-platform desktop app template powered by Go + Wails on the backend and Typ
 - Clone the repo
 - Run `wails dev` or `npm run dev` for development with live reload
 - Run `wails build` to build for production
+
+## TODO
+
+- Setup a `~wails` alias to import directly from the wailsjs folder
