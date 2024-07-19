@@ -29,7 +29,7 @@ const App = () => {
           <TablerFlame class="inline text-4xl text-red-500 dark:text-red-400" />
         </div>
         <button
-          class="text-sm font-medium px-4 py-2 bg-blue-400 rounded-md shadow mb-6"
+          class="text-sm font-medium px-4 py-2 bg-blue-400 rounded-md shadow mb-6 focus:ring ring-blue-400/40 outline-none"
           onClick={getPwd}
         >
           Get current workdir <TablerHandFinger class="inline rotate-180" />

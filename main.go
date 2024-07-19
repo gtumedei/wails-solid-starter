@@ -14,6 +14,9 @@ import (
 //go:embed all:frontend/dist
 var assets embed.FS
 
+//go:embed build/appicon.png
+var icon []byte
+
 func main() {
 	appName := "wails-solid-starter"
 
@@ -32,6 +35,14 @@ func main() {
 			TitleBar:             mac.TitleBarHiddenInset(),
 			WebviewIsTransparent: true,
 			WindowIsTranslucent:  true,
+			About: &mac.AboutInfo{
+				Title:   "wails-solid-starter",
+				Message: "© 2024 gtumedei",
+				Icon:    icon,
+			},
+			Preferences: &mac.Preferences{
+				TabFocusesLinks: mac.Enabled,
+			},
 		},
 		Bind: []interface{}{
 			app,
