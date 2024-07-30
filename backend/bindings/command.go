@@ -42,7 +42,10 @@ func (c *Command) Run(cmd string) (out string, err error) {
 
 	err = command.Run()
 	out = strings.TrimSpace(bufout.String())
-	return out, err
+	if err != nil {
+		return out, errors.New(strings.TrimSpace(out + "\n" + err.Error()))
+	}
+	return out, nil
 }
 
 type OutputEvent struct {
@@ -51,16 +54,16 @@ type OutputEvent struct {
 
 // Run a long-lived command, with the option to pause, resume and cancel it,
 // as well as subscribing to its output events.
-func (c *Command) RunLongLived(id string, cmd string) error {
+func (c *Command) RunLongLived(id string, cmd string) (out string, err error) {
 	args, err := shellwords.Parse(cmd)
 	if err != nil {
-		return err
+		return out, err
 	}
 
 	command := exec.Command(args[0], args[1:]...)
 	stdout, err := command.StdoutPipe()
 	if err != nil {
-		return err
+		return out, err
 	}
 	var bufout bytes.Buffer
 	command.Stderr = &bufout
@@ -75,17 +78,20 @@ func (c *Command) RunLongLived(id string, cmd string) error {
 	scanner := bufio.NewScanner(stdout)
 	eventId := id + ":output"
 	for scanner.Scan() {
+		line := scanner.Text()
+		out = out + "\n" + line
 		runtime.EventsEmit(c.ctx, eventId, &OutputEvent{
-			Line: scanner.Text(),
+			Line: line,
 		})
 	}
 
 	err = command.Wait()
 	cmds.Delete(id)
+	out = strings.TrimSpace(out)
 	if err != nil {
-		return errors.New(strings.TrimSpace(bufout.String()))
+		return out, errors.New(strings.TrimSpace(out + "\n" + err.Error()))
 	}
-	return nil
+	return out, nil
 }
 
 func signal(id string, op func(command *exec.Cmd) error) error {

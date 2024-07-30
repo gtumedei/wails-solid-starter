@@ -19,46 +19,18 @@ func (d *Dialog) Startup(ctx context.Context) {
 	d.ctx = ctx
 }
 
-func (d *Dialog) Info(message string) error {
-	_, err := runtime.MessageDialog(d.ctx, runtime.MessageDialogOptions{
-		Type:    runtime.InfoDialog,
-		Title:   d.appName,
-		Message: message,
-	})
-	return err
+func (d *Dialog) Message(options runtime.MessageDialogOptions) (res string, err error) {
+	return runtime.MessageDialog(d.ctx, options)
 }
 
-func (d *Dialog) Warning(message string) error {
-	_, err := runtime.MessageDialog(d.ctx, runtime.MessageDialogOptions{
-		Type:    runtime.WarningDialog,
-		Title:   d.appName,
-		Message: message,
-	})
-	return err
+func (d *Dialog) OpenDirectory(options runtime.OpenDialogOptions) (path string, err error) {
+	return runtime.OpenDirectoryDialog(d.ctx, options)
 }
 
-func (d *Dialog) Error(message string) error {
-	_, err := runtime.MessageDialog(d.ctx, runtime.MessageDialogOptions{
-		Type:    runtime.ErrorDialog,
-		Title:   d.appName,
-		Message: message,
-	})
-	return err
+func (d *Dialog) OpenFile(options runtime.OpenDialogOptions) (path string, err error) {
+	return runtime.OpenFileDialog(d.ctx, options)
 }
 
-func (d *Dialog) Question(message string) (string, error) {
-	return runtime.MessageDialog(d.ctx, runtime.MessageDialogOptions{
-		Type:          runtime.QuestionDialog,
-		Title:         d.appName,
-		Message:       message,
-		Buttons:       []string{"Yes", "No"},
-		DefaultButton: "Yes",
-		CancelButton:  "No",
-	})
-}
-
-func (d *Dialog) OpenDirectory() (string, error) {
-	return runtime.OpenDirectoryDialog(d.ctx, runtime.OpenDialogOptions{
-		Title: d.appName,
-	})
+func (d *Dialog) OpenMultipleFiles(options runtime.OpenDialogOptions) (paths []string, err error) {
+	return runtime.OpenMultipleFilesDialog(d.ctx, options)
 }

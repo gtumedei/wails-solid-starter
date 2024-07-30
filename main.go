@@ -9,6 +9,7 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 	"github.com/wailsapp/wails/v2/pkg/options/mac"
+	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
 //go:embed all:frontend/dist
@@ -59,7 +60,14 @@ func main() {
 			if !cmd.HasActiveCommands() {
 				return false
 			}
-			res, _ := dialog.Question("Some commands are running. Are you sure you want to quit the app?")
+			res, _ := dialog.Message(runtime.MessageDialogOptions{
+				Type:          runtime.QuestionDialog,
+				Title:         appName,
+				Message:       "Some commands are running. Are you sure you want to quit the app?",
+				Buttons:       []string{"Yes", "No"},
+				DefaultButton: "Yes",
+				CancelButton:  "No",
+			})
 			return res == "No"
 		},
 	})
