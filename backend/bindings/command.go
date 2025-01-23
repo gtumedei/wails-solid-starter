@@ -123,10 +123,10 @@ func (c *Command) Cancel(id string) error {
 }
 
 func (c *Command) HasActiveCommands() bool {
-	length := 0
+	res := false
 	cmds.Range(func(_, _ interface{}) bool {
-		length++
-		return true
+		res = true
+		return false
 	})
-	return length > 0
+	return res
 }

@@ -6,6 +6,8 @@ import (
 
 	"github.com/gtumedei/wails-solid-starter/backend"
 	"github.com/wailsapp/wails/v2"
+	"github.com/wailsapp/wails/v2/pkg/menu"
+	"github.com/wailsapp/wails/v2/pkg/menu/keys"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 	"github.com/wailsapp/wails/v2/pkg/options/mac"
@@ -23,6 +25,16 @@ func main() {
 
 	app, cmd, dialog, fs := backend.Bootstrap(appName)
 
+	// Create app menu
+	appMenu := menu.NewMenu()
+	appMenu.Append(menu.AppMenu())
+	FileMenu := appMenu.AddSubmenu("File")
+	FileMenu.AddText("Close Window", keys.CmdOrCtrl("w"), func(_ *menu.CallbackData) {
+		runtime.Quit(app.Ctx)
+	})
+	appMenu.Append(menu.EditMenu())
+	appMenu.Append(menu.WindowMenu())
+
 	// Create application with options
 	err := wails.Run(&options.App{
 		Title:  appName,
@@ -31,6 +43,7 @@ func main() {
 		AssetServer: &assetserver.Options{
 			Assets: assets,
 		},
+		Menu: appMenu,
 		Mac: &mac.Options{
 			Appearance:           mac.DefaultAppearance,
 			TitleBar:             mac.TitleBarHiddenInset(),

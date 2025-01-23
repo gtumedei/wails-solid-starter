@@ -9,7 +9,7 @@ import (
 )
 
 type App struct {
-	ctx              context.Context
+	Ctx              context.Context
 	userHomeDir      string
 	userConfigDir    string
 	userDownloadsDir string
@@ -37,7 +37,7 @@ func LoadApp(appName string) (*App, error) {
 }
 
 func (a *App) Startup(ctx context.Context) {
-	a.ctx = ctx
+	a.Ctx = ctx
 }
 
 // Open any path or URL with the default OS application
