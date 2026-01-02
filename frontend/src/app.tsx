@@ -5,8 +5,7 @@ import * as command from "~wailsjs/go/bindings/Command"
 import * as dialog from "~wailsjs/go/bindings/Dialog"
 import * as runtime from "~wailsjs/runtime"
 
-import "~/assets/styles/main.css"
-import "~/assets/styles/tailwind.css"
+import "~/assets/global.css"
 
 const App = () => {
   const [isRunning, setIsRunning] = createSignal(false)
@@ -56,7 +55,7 @@ const App = () => {
   return (
     <div class="h-full flex flex-col pt-10 p-6 dark:text-white">
       <div
-        class="absolute top-0 inset-x-0 h-10 flex justify-center items-center z-[9999]"
+        class="absolute top-0 inset-x-0 h-10 flex justify-center items-center z-9999"
         style="--wails-draggable:drag"
       />
       <div class="flex flex-col items-center text-center m-auto">
@@ -93,7 +92,7 @@ const App = () => {
             Dialog
           </button>
         </div>
-        <div class="h-32 w-[32rem] bg-black/10 dark:bg-white/10 rounded-lg border border-black/10 dark:border-white/10 overflow-hidden">
+        <div class="h-32 w-lg bg-black/10 dark:bg-white/10 rounded-lg border border-black/10 dark:border-white/10 overflow-hidden">
           <pre ref={outputPre} class="max-h-full px-3 py-2 text-sm text-left overflow-auto">
             {out() != "" ? (
               out()

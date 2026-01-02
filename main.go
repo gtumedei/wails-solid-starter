@@ -5,6 +5,7 @@ import (
 	"embed"
 
 	"github.com/gtumedei/wails-solid-starter/backend"
+	"github.com/gtumedei/wails-solid-starter/backend/bindings"
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/menu"
 	"github.com/wailsapp/wails/v2/pkg/menu/keys"
@@ -23,7 +24,7 @@ var icon []byte
 func main() {
 	appName := "wails-solid-starter"
 
-	app, cmd, dialog, fs := backend.Bootstrap(appName)
+	app, cmd, dialog, fs := backend.Bootstrap(appName, icon)
 
 	// Create app menu
 	appMenu := menu.NewMenu()
@@ -73,7 +74,7 @@ func main() {
 			if !cmd.HasActiveCommands() {
 				return false
 			}
-			res, _ := dialog.Message(runtime.MessageDialogOptions{
+			res, _ := dialog.Message(bindings.MessageDialogOptions{
 				Type:          runtime.QuestionDialog,
 				Title:         appName,
 				Message:       "Some commands are running. Are you sure you want to quit the app?",
