@@ -1,28 +1,27 @@
 {
   "compilerOptions": {
-    "useDefineForClassFields": true,
-    "target": "ESNext",
+    "allowJs": true,
+    "noEmit": true,
+    "skipLibCheck": true,
     "module": "ESNext",
-    "lib": ["ESNext", "DOM"],
-    "jsx": "preserve",
-    "jsxImportSource": "solid-js",
-    "moduleResolution": "Node",
-    "strict": true,
-    "sourceMap": true,
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "esModuleInterop": true,
-    "noEmit": true,
+    "verbatimModuleSyntax": true,
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
+    "strict": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true,
+    "noUnusedParameters": false,
+    "noImplicitAny": false,
     "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
-    "skipLibCheck": true,
-    "baseUrl": ".",
     "paths": {
-      "~/*": ["src/*"],
-      "~wailsjs/*": ["wailsjs/*"]
+      "~/*": ["./src/*"],
+      "~bindings": ["./bindings/github.com/gtumedei/wails-solid-starter/backend/services"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "bindings"]
 }

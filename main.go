@@ -1,92 +1,104 @@
 package main
 
 import (
-	"context"
 	"embed"
+	"runtime"
 
-	"github.com/gtumedei/wails-solid-starter/backend"
-	"github.com/gtumedei/wails-solid-starter/backend/bindings"
-	"github.com/wailsapp/wails/v2"
-	"github.com/wailsapp/wails/v2/pkg/menu"
-	"github.com/wailsapp/wails/v2/pkg/menu/keys"
-	"github.com/wailsapp/wails/v2/pkg/options"
-	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
-	"github.com/wailsapp/wails/v2/pkg/options/mac"
-	"github.com/wailsapp/wails/v2/pkg/runtime"
+	"log"
+	"time"
+
+	"github.com/gtumedei/wails-solid-starter/backend/services"
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/events"
 )
 
 //go:embed all:frontend/dist
 var assets embed.FS
 
-//go:embed build/appicon.png
-var icon []byte
+func init() {
+	// Custom events registered here will have strongly typed TS APIs on the frontend
+	application.RegisterEvent[string]("time")
+}
 
 func main() {
-	appName := "wails-solid-starter"
 
-	app, cmd, dialog, fs := backend.Bootstrap(appName, icon)
-
-	// Create app menu
-	appMenu := menu.NewMenu()
-	appMenu.Append(menu.AppMenu())
-	FileMenu := appMenu.AddSubmenu("File")
-	FileMenu.AddText("Close Window", keys.CmdOrCtrl("w"), func(_ *menu.CallbackData) {
-		runtime.Quit(app.Ctx)
+	// Create the Wails app
+	app := application.New(application.Options{
+		Name:        "wails-solid-starter",
+		Description: "A demo of using raw HTML & CSS",
+		Assets: application.AssetOptions{
+			Handler: application.AssetFileServerFS(assets),
+		},
+		Mac: application.MacOptions{
+			ApplicationShouldTerminateAfterLastWindowClosed: true,
+		},
 	})
-	appMenu.Append(menu.EditMenu())
-	appMenu.Append(menu.WindowMenu())
 
-	// Create application with options
-	err := wails.Run(&options.App{
-		Title:  appName,
+	// Create the main app window
+	mainWindow := app.Window.NewWithOptions(application.WebviewWindowOptions{
+		Title:  app.Config().Name,
 		Width:  800,
 		Height: 600,
-		AssetServer: &assetserver.Options{
-			Assets: assets,
+		Mac: application.MacWindow{
+			Backdrop: application.MacBackdropTranslucent,
+			TitleBar: application.MacTitleBarHiddenInset,
 		},
-		Menu: appMenu,
-		Mac: &mac.Options{
-			Appearance:           mac.DefaultAppearance,
-			TitleBar:             mac.TitleBarHiddenInset(),
-			WebviewIsTransparent: true,
-			WindowIsTranslucent:  true,
-			About: &mac.AboutInfo{
-				Title:   "wails-solid-starter",
-				Message: "© 2024 gtumedei",
-				Icon:    icon,
-			},
-			Preferences: &mac.Preferences{
-				TabFocusesLinks: mac.Enabled,
-			},
-		},
-		Bind: []interface{}{
-			app,
-			cmd,
-			dialog,
-			fs,
-		},
-		OnStartup: func(ctx context.Context) {
-			app.Startup(ctx)
-			cmd.Startup(ctx)
-			dialog.Startup(ctx)
-		},
-		OnBeforeClose: func(ctx context.Context) bool {
-			if !cmd.HasActiveCommands() {
-				return false
-			}
-			res, _ := dialog.Message(bindings.MessageDialogOptions{
-				Type:          runtime.QuestionDialog,
-				Title:         appName,
-				Message:       "Some commands are running. Are you sure you want to quit the app?",
-				Buttons:       []string{"Yes", "No"},
-				DefaultButton: "Yes",
-				CancelButton:  "No",
-			})
-			return res == "No"
-		},
+		URL: "/",
 	})
 
+	// Create the secondary window (hidden by default)
+	secondaryWindow := app.Window.NewWithOptions(application.WebviewWindowOptions{
+		Title:  "Secondary - " + app.Config().Name,
+		Width:  600,
+		Height: 500,
+		Mac: application.MacWindow{
+			Backdrop: application.MacBackdropTranslucent,
+			TitleBar: application.MacTitleBarHiddenInset,
+		},
+		URL:    "/secondary",
+		Hidden: true,
+	})
+	// Disable closing the window, hiding it instead
+	secondaryWindow.RegisterHook(events.Common.WindowClosing, func(event *application.WindowEvent) {
+		event.Cancel()
+		secondaryWindow.Hide()
+	})
+
+	// Create and register all the services
+	appService := services.NewAppService(app, mainWindow, secondaryWindow)
+	app.RegisterService(application.NewService(appService))
+	app.RegisterService(application.NewService(services.NewFileStoreService(app)))
+	app.RegisterService(application.NewService(services.NewCommandService(app)))
+
+	// Create the app menu
+	menu := app.NewMenu()
+	if runtime.GOOS == "darwin" {
+		menu.AddRole(application.AppMenu)
+		appMenu := menu.FindByRole(application.AppMenu).GetSubmenu()
+		appMenu.Add("Secondary Window").OnClick(func(ctx *application.Context) {
+			appService.ShowSecondaryWindow()
+		})
+	}
+	menu.AddRole(application.FileMenu)
+	menu.AddRole(application.EditMenu)
+	menu.AddRole(application.WindowMenu)
+	menu.AddRole(application.HelpMenu)
+	app.Menu.Set(menu)
+
+	// Create a goroutine that emits an event containing the current time every second, so the frontend can listen to it
+	go func() {
+		for {
+			now := time.Now().Format(time.RFC3339)
+			app.Event.Emit("time", now)
+			time.Sleep(time.Second)
+		}
+	}()
+
+	// Run the application. This blocks until the application has been exited
+	err := app.Run()
+
+	// If an error occurred while running the application, log it and exit
 	if err != nil {
-		println("Error:", err.Error())
+		log.Fatal(err)
 	}
 }
