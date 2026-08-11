@@ -55,7 +55,7 @@ func main() {
 			Backdrop: application.MacBackdropTranslucent,
 			TitleBar: application.MacTitleBarHiddenInset,
 		},
-		URL:    "/secondary",
+		URL:    "/#/secondary", // Because the frontend uses hash-based routing
 		Hidden: true,
 	})
 	// Disable closing the window, hiding it instead
