@@ -10,6 +10,14 @@ const MainWindow = () => {
   const [isRunning, setIsRunning] = createSignal(false)
   const [out, setOut] = createSignal("")
 
+  const appendOutput = (value: string, separator = false) => {
+    setOut((v) => {
+      if (v == "") return value
+      if (separator) return `${v}\n\n---\n\n${value}`.trim()
+      return `${v}\n${value}`.trim()
+    })
+  }
+
   const appInfo = createAsync(async () => {
     const [os, homeDir, configDir, downloadsDir] = await Promise.all([
       AppService.OS(),
@@ -22,17 +30,17 @@ const MainWindow = () => {
 
   const runPwd = async () => {
     const cmd = "pwd"
-    setOut((v) => (v != "" ? `${v}\n\n---\n\n${cmd}`.trim() : cmd))
+    appendOutput(cmd, true)
     const res = await CommandService.Run(cmd)
-    setOut((v) => `${v}\n${res}`.trim())
+    appendOutput(res)
   }
 
   const runPing = async () => {
     const cmd = "ping -c 4 8.8.8.8"
-    setOut((v) => (v != "" ? `${v}\n\n---\n\n${cmd}`.trim() : cmd))
+    appendOutput(cmd, true)
     // Setup event listeners
     Events.On("ping:output", ({ data }) => {
-      setOut((v) => `${v}\n${data.line}`.trim())
+      appendOutput(data.line)
     })
     // Run command
     setIsRunning(true)
@@ -50,6 +58,8 @@ const MainWindow = () => {
 
   const [time, setTime] = createSignal("")
   Events.On("time", (time) => setTime(time.data))
+
+  Events.On("file-drop", (files) => appendOutput(files.data.join("\n"), true))
 
   return (
     <div class="h-full flex flex-col pt-13 p-6 dark:text-white">
@@ -94,7 +104,10 @@ const MainWindow = () => {
             <Counter />
           </CounterProvider>
         </div>
-        <div class="h-64 w-lg bg-black/10 dark:bg-white/10 rounded-lg border border-black/10 dark:border-white/10 overflow-hidden">
+        <div
+          class="h-64 w-lg bg-black/10 dark:bg-white/10 rounded-lg border border-black/10 dark:border-white/10 overflow-hidden [&.file-drop-target-active]:border-blue-400 transition-colors"
+          data-file-drop-target
+        >
           <pre ref={outputPre} class="h-full max-h-full px-3 py-2 text-sm text-left overflow-auto">
             {JSON.stringify(appInfo(), null, 2)}
             {"\n\n\n---\n\n"}

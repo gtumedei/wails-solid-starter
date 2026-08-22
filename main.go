@@ -18,6 +18,7 @@ var assets embed.FS
 func init() {
 	// Custom events registered here will have strongly typed TS APIs on the frontend
 	application.RegisterEvent[string]("time")
+	application.RegisterEvent[[]string]("file-drop")
 }
 
 func main() {
@@ -36,14 +37,20 @@ func main() {
 
 	// Create the main app window
 	mainWindow := app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title:  app.Config().Name,
-		Width:  800,
-		Height: 600,
+		Title:          app.Config().Name,
+		Width:          800,
+		Height:         600,
+		EnableFileDrop: true,
 		Mac: application.MacWindow{
 			Backdrop: application.MacBackdropTranslucent,
 			TitleBar: application.MacTitleBarHiddenInset,
 		},
 		URL: "/",
+	})
+	// Emit an event when files are dropped on the main window
+	mainWindow.OnWindowEvent(events.Common.WindowFilesDropped, func(event *application.WindowEvent) {
+		files := event.Context().DroppedFiles()
+		app.Event.Emit("file-drop", files)
 	})
 
 	// Create the secondary window (hidden by default)
