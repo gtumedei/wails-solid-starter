@@ -1,6 +1,8 @@
 import { Events } from "@wailsio/runtime"
 import { createEffect, createMemo, createSignal } from "solid-js"
 import Counter from "~/components/counter"
+import { Button } from "~/components/ui/button"
+import { Panel } from "~/components/ui/panel"
 import { CounterProvider } from "~/lib/counter-store"
 import { AppService, CommandService } from "~bindings"
 import LucideFlame from "~icons/lucide/flame"
@@ -61,62 +63,46 @@ export default function MainWindow() {
   Events.On("file-drop", (files) => appendOutput(files.data?.join("\n") ?? "", true))
 
   return (
-    <div class="h-full flex flex-col pt-13 p-6 dark:text-white">
+    <div class="h-full flex flex-col pt-appbar p-6">
       <div
-        class="absolute top-0 inset-x-0 h-13 flex justify-center items-center z-9999"
+        class="absolute top-0 inset-x-0 h-appbar flex justify-center items-center z-9999"
         style="--wails-draggable:drag"
       />
       <div class="flex flex-col items-center text-center m-auto">
         <div class="flex items-center mb-12">
           <span class="font-bold text-4xl">
-            Wails + <span class="text-blue-400">Solid</span> =
+            Wails + <span class="text-accent">Solid</span> =
           </span>{" "}
           <LucideFlame class="inline text-4xl text-red-500 dark:text-red-400" />
         </div>
-        <div class="flex gap-2">
-          <button
-            class="h-9 text-sm font-medium px-4 bg-blue-400 disabled:bg-neutral-400 dark:disabled:bg-neutral-600 rounded-md shadow mb-6 focus:ring ring-blue-400/40 outline-none"
-            onClick={runPwd}
-            disabled={isRunning()}
-          >
-            pwd
-          </button>
-          <button
-            class="h-9 text-sm font-medium px-4 bg-blue-400 rounded-md shadow mb-6 focus:ring ring-blue-400/40 outline-none"
-            onClick={runPing}
-          >
-            ping
-          </button>
-          <button
-            class="h-9 text-sm font-medium px-4 bg-blue-400 rounded-md shadow mb-6 focus:ring ring-blue-400/40 outline-none"
-            onClick={() => setOut("")}
-          >
-            Clear
-          </button>
-          <button
-            class="h-9 text-sm font-medium px-4 bg-blue-400 rounded-md shadow mb-6 focus:ring ring-blue-400/40 outline-none"
-            onClick={() => AppService.ShowSecondaryWindow()}
-          >
-            Secondary Window
-          </button>
-          <CounterProvider>
-            <Counter />
-          </CounterProvider>
-        </div>
-        <div
-          class="h-64 w-lg bg-black/10 dark:bg-white/10 rounded-lg border border-black/10 dark:border-white/10 overflow-hidden [&.file-drop-target-active]:border-blue-400 transition-colors"
-          data-file-drop-target
-        >
-          <pre ref={outputPre} class="h-full max-h-full px-3 py-2 text-sm text-left overflow-auto">
-            {JSON.stringify(appInfo(), null, 2)}
-            {"\n\n\n---\n\n"}
-            {out() != "" ? (
-              out()
-            ) : (
-              <span class="text-black/50 dark:text-white/50">Command output will appear here</span>
-            )}
-          </pre>
-        </div>
+        <Panel>
+          <Panel.Item class="flex gap-2">
+            <Button onClick={runPwd} disabled={isRunning()}>
+              pwd
+            </Button>
+            <Button onClick={runPing}>ping</Button>
+            <Button onClick={() => setOut("")}>Clear</Button>
+            <Button class="mr-auto" onClick={() => AppService.ShowSecondaryWindow()}>
+              Secondary Window
+            </Button>
+            <CounterProvider>
+              <Counter />
+            </CounterProvider>
+          </Panel.Item>
+          <Panel.Item class="h-64 w-lg p-0 overflow-hidden [&.file-drop-target-active]:border-accent transition-colors">
+            <pre ref={outputPre} class="h-full max-h-full p-4 text-sm text-left overflow-auto">
+              {JSON.stringify(appInfo(), null, 2)}
+              {"\n\n\n---\n\n"}
+              {out() != "" ? (
+                out()
+              ) : (
+                <span class="text-black/50 dark:text-white/50">
+                  Command output will appear here
+                </span>
+              )}
+            </pre>
+          </Panel.Item>
+        </Panel>
         <div class="w-lg text-xs mt-1.5 opacity-50">
           <p>{time() || "-"}</p>
         </div>

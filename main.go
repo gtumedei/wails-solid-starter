@@ -42,7 +42,6 @@ func main() {
 		Height:         600,
 		EnableFileDrop: true,
 		Mac: application.MacWindow{
-			// InvisibleTitleBarHeight: 50,
 			Backdrop: application.MacBackdropTranslucent,
 			TitleBar: application.MacTitleBarHiddenInset,
 		},
@@ -89,6 +88,7 @@ func main() {
 	}
 	menu.AddRole(application.FileMenu)
 	menu.AddRole(application.EditMenu)
+	menu.AddRole(application.ViewMenu)
 	menu.AddRole(application.WindowMenu)
 	menu.AddRole(application.HelpMenu)
 	app.Menu.Set(menu)

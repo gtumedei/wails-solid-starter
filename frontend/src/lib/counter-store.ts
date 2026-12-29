@@ -23,7 +23,7 @@ export const [CounterProvider, useCounter] = create(() => {
       draft.count--
     })
 
-  fileStore.onStoreUpdate(COUNTER_STORE, (content) => _setStore(JSON.parse(content)))
+  fileStore.onStoreUpdate(COUNTER_STORE, (content) => _setStore(() => JSON.parse(content)))
 
   return { count, increment, decrement }
 })

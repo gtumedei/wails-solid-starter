@@ -1,3 +1,4 @@
+import { Button } from "~/components/ui/button"
 import { useCounter } from "~/lib/counter-store"
 import LucideMinus from "~icons/lucide/minus"
 import LucidePlus from "~icons/lucide/plus"
@@ -6,23 +7,17 @@ const Counter = () => {
   const counter = useCounter()
 
   return (
-    <div class="flex mb-6">
-      <button
-        class="size-9 text-sm font-medium inline-grid place-items-center bg-blue-400 rounded-l-md shadow focus:ring ring-blue-400/40 outline-none"
-        onClick={counter.decrement}
-      >
+    <Button.Group>
+      <Button shape="square" onClick={counter.decrement}>
         <LucideMinus />
-      </button>
-      <div class="h-9 w-6 text-sm font-medium inline-grid place-items-center bg-blue-400 shadow">
+      </Button>
+      <div class="h-9 w-7 text-sm font-medium inline-grid place-items-center bg-base-200/70 border-y border-on-base/15">
         {counter.count()}
       </div>
-      <button
-        class="size-9 text-sm font-medium inline-grid place-items-center bg-blue-400 rounded-r-md shadow"
-        onClick={counter.increment}
-      >
+      <Button shape="square" onClick={counter.increment}>
         <LucidePlus />
-      </button>
-    </div>
+      </Button>
+    </Button.Group>
   )
 }
 

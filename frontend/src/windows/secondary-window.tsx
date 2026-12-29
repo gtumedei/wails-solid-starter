@@ -7,14 +7,14 @@ export default function SecondaryWindow() {
   const userConfigDir = createMemo(async () => AppService.UserConfigDir())
 
   return (
-    <div class="h-full flex flex-col pt-13 p-6 dark:text-white">
+    <div class="h-full flex flex-col pt-appbar p-6">
       <div
-        class="absolute top-0 inset-x-0 h-13 flex justify-center items-center z-9999"
+        class="absolute top-0 inset-x-0 h-appbar flex justify-center items-center z-9999"
         style="--wails-draggable:drag"
       >
         <p class="text-sm font-medium">Secondary Window</p>
       </div>
-      <div class="flex flex-col items-center m-auto">
+      <div class="flex flex-col items-center gap-6 m-auto">
         <CounterProvider>
           <Counter />
         </CounterProvider>
