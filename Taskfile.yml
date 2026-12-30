@@ -3,6 +3,11 @@ version: "3"
 vars:
   APP_NAME: "wails-solid-starter"
   BIN_DIR: "bin"
+  # Application version injected into the binary via
+  # -ldflags "-X main.Version={{.VERSION}}". Release builds pass
+  # VERSION=<tag> (wails3 build VERSION=... or the VERSION env var);
+  # "dev" marks a development build, which disables the in-app updater.
+  VERSION: '{{.VERSION | default "dev"}}'
   PACKAGE_MANAGER: '{{.PACKAGE_MANAGER | default "pnpm"}}'
   VITE_PORT: "{{.WAILS_VITE_PORT | default 9245}}"
   # Target OS for build/package/run. Defaults to the host OS, and is overridden
